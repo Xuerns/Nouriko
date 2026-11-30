@@ -179,19 +179,7 @@ export default function RegisterPage() {
                 </Link>
               </div>
             </div>
-          ) : (
-            <div>
-              <Link
-                href="/verify-email"
-                className={cn(
-                  buttonVariants({ variant: "outline" }),
-                  "h-11 rounded-full shadow-none border-border"
-                )}
-              >
-                {t.register.goToVerify}
-              </Link>
-            </div>
-          )}
+          ) : null}
 
           <div className="border-t border-border pt-4 text-center text-sm text-muted-foreground">
             <p>

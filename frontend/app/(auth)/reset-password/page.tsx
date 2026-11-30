@@ -7,45 +7,36 @@ import { useI18n } from "@/components/providers/I18nProvider";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { FieldError } from "@/components/ui/FieldError";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { AuthCardSkeleton } from "@/components/ui/PageSkeletons";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { apiClient, ApiError } from "@/lib/api";
 import { getFriendlyErrorMessage } from "@/lib/errors";
 import { focusFieldById } from "@/lib/form-validation";
-import { cn } from "@/lib/utils";
 
 function ResetPasswordContent() {
   const searchParams = useSearchParams();
   const { language, t } = useI18n();
-  const initialToken = searchParams.get("token") ?? "";
+  const initialToken = (searchParams.get("token") ?? "").trim();
 
-  const [token, setToken] = useState(initialToken);
+  const [token] = useState(initialToken);
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [tokenError, setTokenError] = useState<string | null>(null);
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [confirmError, setConfirmError] = useState<string | null>(null);
   const [dirty, setDirty] = useState({
-    token: false,
     password: false,
     confirm: false,
   });
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [tokenInvalid, setTokenInvalid] = useState(false);
 
   useEffect(() => {
     if (initialToken) {
       window.history.replaceState(null, "", window.location.pathname);
     }
   }, [initialToken]);
-
-  function validateToken(value: string): string | null {
-    return value.trim() ? null : t.common.tokenRequired;
-  }
 
   function validatePassword(value: string): string | null {
     if (!value) return t.common.passwordRequired;
@@ -63,18 +54,17 @@ function ResetPasswordContent() {
     e.preventDefault();
     setError(null);
 
-    const nextTokenErr = validateToken(token);
+    if (!token) {
+      setTokenInvalid(true);
+      return;
+    }
+
     const nextPassErr = validatePassword(newPassword);
     const nextConfirmErr = validateConfirm(confirmPassword, newPassword);
 
-    setTokenError(nextTokenErr);
     setPasswordError(nextPassErr);
     setConfirmError(nextConfirmErr);
 
-    if (nextTokenErr) {
-      focusFieldById("reset-token");
-      return;
-    }
     if (nextPassErr) {
       focusFieldById("reset-new-password");
       return;
@@ -87,13 +77,16 @@ function ResetPasswordContent() {
     setSubmitting(true);
     try {
       await apiClient.resetPassword({
-        token: token.trim(),
+        token,
         new_password: newPassword,
       });
       setSuccess(true);
     } catch (err) {
       const code = err instanceof ApiError ? err.code : "INTERNAL_ERROR";
       setError(getFriendlyErrorMessage(code, language));
+      if (code === "LINK_INVALID_OR_EXPIRED") {
+        setTokenInvalid(true);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -116,57 +109,50 @@ function ResetPasswordContent() {
             {t.resetPassword.goToLogin}
           </Button>
         </div>
+      ) : !token ? (
+        <div className="space-y-4">
+          <Alert variant="error">{t.resetPassword.missingTokenMessage}</Alert>
+          <div className="flex flex-col gap-2.5">
+            <Button
+              render={<Link href="/forgot-password" />}
+              nativeButton={false}
+              className="h-11 w-full rounded-full text-sm font-medium shadow-none"
+            >
+              {t.resetPassword.requestNewLink}
+            </Button>
+            <Button
+              render={<Link href="/login" />}
+              nativeButton={false}
+              variant="outline"
+              className="h-11 w-full rounded-full text-sm font-medium shadow-none"
+            >
+              {t.resetPassword.backToLogin}
+            </Button>
+          </div>
+        </div>
       ) : (
         <>
-          {error ? <Alert variant="error">{error}</Alert> : null}
+          {error ? (
+            <div className="space-y-3">
+              <Alert variant="error">{error}</Alert>
+              {tokenInvalid ? (
+                <Button
+                  render={<Link href="/forgot-password" />}
+                  nativeButton={false}
+                  variant="outline"
+                  className="h-10 w-full rounded-full text-sm font-medium shadow-none"
+                >
+                  {t.resetPassword.requestNewLink}
+                </Button>
+              ) : null}
+            </div>
+          ) : null}
 
           <form
             noValidate
             onSubmit={(e) => void handleSubmit(e)}
             className="space-y-4"
           >
-            <div className="space-y-1.5">
-              <Label
-                htmlFor="reset-token"
-                className="text-sm font-medium text-foreground"
-              >
-                {t.resetPassword.tokenLabel}
-              </Label>
-              <Input
-                id="reset-token"
-                name="token"
-                type="text"
-                autoCorrect="off"
-                autoCapitalize="none"
-                spellCheck={false}
-                required
-                disabled={submitting}
-                value={token}
-                onChange={(e) => {
-                  const next = e.target.value;
-                  setToken(next);
-                  setDirty((prev) => ({ ...prev, token: true }));
-                  if (tokenError && !validateToken(next)) {
-                    setTokenError(null);
-                  }
-                }}
-                onBlur={() => {
-                  if (dirty.token) {
-                    setTokenError(validateToken(token));
-                  }
-                }}
-                aria-invalid={Boolean(tokenError)}
-                aria-describedby={tokenError ? "reset-token-error" : undefined}
-                placeholder={t.resetPassword.tokenPlaceholder}
-                className={cn(
-                  "h-11 rounded-2xl bg-card px-3.5 font-mono text-sm shadow-none",
-                  tokenError &&
-                    "border-[var(--error-text)] focus-visible:border-[var(--error-text)]"
-                )}
-              />
-              <FieldError id="reset-token-error" message={tokenError} />
-            </div>
-
             <PasswordInput
               id="reset-new-password"
               name="newPassword"

@@ -28,7 +28,6 @@ export const enDictionary: Dictionary = {
     emailInvalid: "Enter an email address in the format name@example.com.",
     passwordRequired: "Please enter your password.",
     confirmPasswordRequired: "Please confirm your password.",
-    tokenRequired: "Please enter the verification token.",
     foodNameRequired: "Please enter the food or ingredient name.",
     pickDateLabel: "Pick a date",
     emailLabel: "Email",
@@ -243,14 +242,12 @@ export const enDictionary: Dictionary = {
       "Your account has been created. Please open the verification link sent to your email before signing in.",
     devTokenLabel: "Local verification link:",
     devVerifyLink: "Verify Email Now",
-    goToVerify: "Enter Verification Token",
   },
   verifyEmail: {
     title: "Verify Email",
-    tokenLabel: "Verification Token",
-    tokenPlaceholder: "Paste your verification token here",
-    submitButton: "Verify Email",
     verifying: "Verifying email...",
+    missingTokenMessage:
+      "Open the verification link sent to your email to activate your account.",
     successTitle: "Email Verified",
     successMessage: "Your email has been verified. You can now sign in.",
     goToLogin: "Continue to Sign in",
@@ -295,12 +292,14 @@ export const enDictionary: Dictionary = {
   },
   resetPassword: {
     title: "Reset Password",
-    tokenLabel: "Reset Token",
-    tokenPlaceholder: "Paste your reset token here",
+    missingTokenMessage:
+      "This password reset link is missing or invalid. Please request a new one.",
+    requestNewLink: "Request New Reset Link",
     submitButton: "Save New Password",
     successMessage:
       "Your password has been updated. Please sign in with your new password.",
     goToLogin: "Sign in Now",
+    backToLogin: "Back to Sign in",
   },
   onboarding: {
     title: "Profile Details",

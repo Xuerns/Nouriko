@@ -32,7 +32,6 @@ export interface Dictionary {
     emailInvalid: string;
     passwordRequired: string;
     confirmPasswordRequired: string;
-    tokenRequired: string;
     foodNameRequired: string;
     pickDateLabel: string;
     emailLabel: string;
@@ -173,14 +172,11 @@ export interface Dictionary {
     successMessage: string;
     devTokenLabel: string;
     devVerifyLink: string;
-    goToVerify: string;
   };
   verifyEmail: {
     title: string;
-    tokenLabel: string;
-    tokenPlaceholder: string;
-    submitButton: string;
     verifying: string;
+    missingTokenMessage: string;
     successTitle: string;
     successMessage: string;
     goToLogin: string;
@@ -220,11 +216,12 @@ export interface Dictionary {
   };
   resetPassword: {
     title: string;
-    tokenLabel: string;
-    tokenPlaceholder: string;
+    missingTokenMessage: string;
+    requestNewLink: string;
     submitButton: string;
     successMessage: string;
     goToLogin: string;
+    backToLogin: string;
   };
   onboarding: {
     title: string;
