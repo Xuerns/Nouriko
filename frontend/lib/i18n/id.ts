@@ -28,7 +28,6 @@ export const idDictionary: Dictionary = {
     emailInvalid: "Masukkan email dengan format yang benar, misalnya nama@contoh.com.",
     passwordRequired: "Masukkan kata sandi kamu.",
     confirmPasswordRequired: "Masukkan konfirmasi kata sandi.",
-    tokenRequired: "Masukkan kode token terlebih dahulu.",
     foodNameRequired: "Masukkan nama makanan atau bahan terlebih dahulu.",
     pickDateLabel: "Pilih tanggal",
     emailLabel: "Email",
@@ -243,14 +242,12 @@ export const idDictionary: Dictionary = {
       "Akun berhasil dibuat. Buka tautan verifikasi yang dikirim ke emailmu sebelum masuk.",
     devTokenLabel: "Tautan verifikasi lokal:",
     devVerifyLink: "Verifikasi Email Sekarang",
-    goToVerify: "Masukkan Token Verifikasi",
   },
   verifyEmail: {
     title: "Verifikasi Email",
-    tokenLabel: "Token Verifikasi",
-    tokenPlaceholder: "Tempel token verifikasi di sini",
-    submitButton: "Verifikasi Email",
     verifying: "Memverifikasi email...",
+    missingTokenMessage:
+      "Buka tautan verifikasi yang dikirim ke email kamu untuk mengaktifkan akun.",
     successTitle: "Email Terverifikasi",
     successMessage: "Email kamu berhasil diverifikasi. Sekarang kamu bisa masuk.",
     goToLogin: "Lanjut ke Halaman Masuk",
@@ -295,12 +292,14 @@ export const idDictionary: Dictionary = {
   },
   resetPassword: {
     title: "Atur Ulang Kata Sandi",
-    tokenLabel: "Token Reset",
-    tokenPlaceholder: "Tempel token reset di sini",
+    missingTokenMessage:
+      "Tautan atur ulang kata sandi tidak ditemukan atau sudah tidak berlaku. Silakan minta tautan baru.",
+    requestNewLink: "Minta Tautan Reset Baru",
     submitButton: "Simpan Kata Sandi Baru",
     successMessage:
       "Kata sandi kamu berhasil diperbarui. Silakan masuk dengan kata sandi baru.",
     goToLogin: "Masuk Sekarang",
+    backToLogin: "Kembali ke Login",
   },
   onboarding: {
     title: "Data Profil",
